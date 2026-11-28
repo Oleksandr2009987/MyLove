@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Викули</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f4;--card:#fffafb;--text:#4a2330;--soft:#9a5a6d;--accent:#e0457b;--accent2:#ff8fb1;--line:#f3c6d4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f16;--card:#2b1620;--text:#ffe9ef;--soft:#d79ab0;--accent:#ff6b9d;--accent2:#ff9fbd;--line:#4d2638}}
+:root[data-theme="dark"]{--bg:#1d0f16;--card:#2b1620;--text:#ffe9ef;--soft:#d79ab0;--accent:#ff6b9d;--accent2:#ff9fbd;--line:#4d2638}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 50% 0,var(--bg),var(--bg));color:var(--text);font-family:'Nunito',system-ui,sans-serif;line-height:1.5;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+h1,h2,.hand{font-family:'Caveat','Segoe Script',cursive;font-weight:700;margin:0}
+#stage{display:flex;flex-direction:column;align-items:center;gap:14px;transform-origin:center center}
+.book{position:relative;width:min(94vw,460px);height:min(78vh,640px);perspective:1800px}
+.page{position:absolute;inset:0;border-radius:6px 18px 18px 6px;border-left:12px solid var(--accent);padding:24px 20px;overflow-y:auto;transform-origin:left center;backface-visibility:hidden;
+background-color:var(--card);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
+box-shadow:0 14px 34px rgba(224,69,123,.2);transition:transform .9s cubic-bezier(.6,.1,.3,1),opacity 0s}
+.page.flipped{transform:rotateY(-180deg);opacity:0;pointer-events:none;transition:transform .9s cubic-bezier(.6,.1,.3,1),opacity 0s .75s}
+.cover{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.cover h1{font-size:clamp(52px,16vw,78px);color:var(--accent);line-height:1}
+.cover .sub{color:var(--soft);margin:6px 0 16px}
+.counter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 6px;margin:8px 0}
+.counter .label{font-family:'Caveat',cursive;font-size:26px;color:var(--accent);line-height:1.1}
+.units{display:flex;justify-content:center;gap:6px}
+.unit{min-width:60px}
+.unit b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.unit span{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+h2{font-size:40px;color:var(--accent);text-align:center;margin-bottom:14px;line-height:1.1}
+.ev{margin-bottom:22px}
+.ev .d{font-family:'Caveat',cursive;font-size:32px;color:var(--accent);line-height:1}
+.ev p{margin:2px 0 0;font-size:17px}
+.love{list-style:none;padding:0;margin:0}
+.love li{padding:12px 0;font-size:18px;border-bottom:1px dashed var(--line)}
+.love li::before{content:"✦ ";color:var(--accent)}
+.pol{background:#fff;padding:10px 10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.18);width:84%;margin:0 auto 16px;color:#4a2330}
+.pol:nth-child(odd){transform:rotate(-2.5deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol .img{aspect-ratio:4/3;background:#ffe3ec;border:2px dashed #ff8fb1;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:13px;color:#9a5a6d;text-align:center}
+.pol .img i{font-style:normal;font-size:30px}
+.pol .cap{font-family:'Caveat',cursive;font-size:24px;text-align:center;margin-top:6px;line-height:1}
+.datepage .d{font-family:'Caveat',cursive;font-weight:700;font-size:46px;color:var(--accent);text-align:center;line-height:1;margin-bottom:12px}
+.datepage .t{text-align:center;font-size:17px;margin-top:6px;background:var(--card);border-radius:12px;padding:4px 8px}
+.pol img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.trio .pol{width:60%;margin:0 auto 4px 0;padding:8px 8px 10px}
+.trio .pol:nth-of-type(even){margin:0 0 4px auto}
+.trio .pol img{max-height:112px}
+.trio .pol .cap{font-size:20px}
+.final{text-align:center}
+.final .txt{font-family:'Caveat',cursive;font-size:30px;line-height:34px;margin-top:6px}
+.final .num{font-family:'Caveat',cursive;font-size:24px;color:var(--soft);margin-top:12px}
+#msg{font-family:'Caveat',cursive;font-size:34px;color:var(--accent);margin-top:14px;min-height:40px;line-height:1.1}
+button{font:inherit;border:0;border-radius:999px;padding:10px 22px;background:var(--accent);color:#fff;cursor:pointer;font-weight:600}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.35}
+.go{margin-top:12px;padding:13px 30px;font-size:17px}
+.nav{display:flex;align-items:center;gap:16px;color:var(--soft);font-weight:600}
+.fall{position:fixed;top:-30px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+@media (max-width:700px){
+ .page:not(.cover){display:flex;flex-direction:column}
+ .page:not(.cover)>:first-child{margin-top:auto}
+ .page:not(.cover)>:last-child{margin-bottom:auto}
+ h2{font-size:54px;margin-bottom:22px}
+ .datepage .d{font-size:64px;margin-bottom:22px}
+ .datepage .pol{width:96%;padding:10px 10px 14px;margin-bottom:26px}
+ .pol img{max-height:46vh}
+ .datepage .t{font-size:22px;line-height:1.45;padding:8px 10px}
+ .love li{font-size:23px;padding:18px 0}
+ .final .txt{font-size:38px;line-height:42px}
+ .final .num{font-size:28px;margin-bottom:10px}
+ .trio .pol{width:74%;margin-bottom:10px}
+ .trio .pol img{max-height:22vh}
+ .trio .pol .cap{font-size:22px}
+ .unit b{font-size:32px}
+ .counter .label{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div class="book" id="book">
+
+<div class="page cover">
+  <h1>Милая</h1>
+  <div class="sub">это маленькая открытка только для тебя ♥</div>
+  <div class="counter"><div class="label">Мы знакомы уже</div><div class="units" id="c1"></div></div>
+  <div class="counter"><div class="label">Мы вместе уже</div><div class="units" id="c2"></div></div>
+  <div><button class="go" id="open">Дальше →</button></div>
+</div>
+
+<div class="page">
+  <h2>Что я в тебе люблю</h2>
+  <ul class="love">
+    <li>Твой характер.</li>
+    <li>Ты поддерживаешь диалог, а не только слушаешь меня.</li>
+    <li>Твои глаза, в которых хочется потеряться.</li>
+    <li>Твою фигуру: ты просто шикарная.</li>
+  </ul>
+</div>
+
+<div class="page final">
+  <h2>Наш блокнот</h2>
+  <div class="txt">Надеюсь, у нас всё это будет дальше, и этот блокнот будет на миллиард страниц с нашими моментами.</div>
+  <div class="num">страница 1 000 000 000 ждёт нас ♥</div>
+  <button class="go" id="btn">Нажми меня ♥</button>
+  <div id="msg"></div>
+</div>
+
+</div>
+<div class="nav"><button id="prev">←</button><span id="ind"></span><button id="next">→</button></div></div>
+
+<script>
+/* ===== РЕДАКТИРУЙ ЗДЕСЬ: дата, фото (файлы лежат рядом с index.html), подпись ===== */
+var MOMENTS=[
+ {date:"26 июля",     photo:"1.png", text:"Наше первое сообщение друг другу. С него всё началось."},
+ {date:"28 июля",     photo:"2.png", text:"Наш первый звонок. Услышал твой голос, и стало ещё интереснее."},
+ {date:"17 августа",  photo:"3.png", text:"Первая встреча вживую. Это было уже по-настоящему."},
+ {date:"Первый подарок", photo:"4.jpg", text:"Браслет-резинка для меня. Подари мне милая)."},
+ {date:"1 сентября",  photo:"5.png", text:"Моё первое «люблю тебя»."},
+ {date:"16 ноября",   photo:"6.png", text:"День, когда мы стали парой ♥"},
+ {date:"22 ноября",   photo:"7.png", text:"Твоё первое «люблю тебя». Лучшее сообщение."}
+];
+/* Два разворота "Наши моменты": по 3 фото (подпись cap можно оставить пустой) */
+var GALLERY=[
+ {title:"Наши моменты", items:[
+  {photo:"8.jpg",  cap:""},
+  {photo:"9.jpg",  cap:""},
+  {photo:"10.jpg", cap:""}]},
+ {title:"Ещё наши моменты", items:[
+  {photo:"11.jpg", cap:""},
+  {photo:"12.jpg", cap:""},
+  {photo:"13.jpg", cap:""}]}
+];
+/* ===== дальше трогать не нужно ===== */
+(function(){
+ var html=MOMENTS.map(function(m){
+  return '<div class="page datepage"><div class="d">'+m.date+'</div><div class="pol"><img src="'+m.photo+'" alt="" onerror="this.outerHTML=\'&lt;div class=img&gt;&lt;i&gt;📸&lt;/i&gt;Фото не найдено: '+m.photo+'&lt;/div&gt;\'"></div><div class="t">'+m.text+'</div></div>';
+ }).join('');
+ html+=GALLERY.map(function(g){
+  return '<div class="page trio"><h2>'+g.title+'</h2>'+g.items.map(function(m){
+   return '<div class="pol"><img src="'+m.photo+'" alt="" onerror="this.outerHTML=\'&lt;div class=img&gt;&lt;i&gt;📸&lt;/i&gt;Фото не найдено: '+m.photo+'&lt;/div&gt;\'">'+(m.cap?'<div class="cap">'+m.cap+'</div>':'')+'</div>';
+  }).join('')+'</div>';
+ }).join('');
+ document.getElementById('book').insertAdjacentHTML('afterbegin','');
+ var love=document.querySelectorAll('.page')[1];
+ love.insertAdjacentHTML('beforebegin',html);
+})();
+</script>
+<script>
+(function(){
+function pad(n){return String(n).padStart(2,'0')}
+function render(el,start){
+  var s=Math.max(0,Math.floor((new Date()-start)/1000));
+  var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+  el.innerHTML=[[d,'дней'],[pad(h),'часов'],[pad(m),'минут'],[pad(sec),'секунд']].map(function(x){return '<div class="unit"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+}
+var a=new Date(2026,6,26,0,0,0),b=new Date(2026,10,16,0,0,0);
+var c1=document.getElementById('c1'),c2=document.getElementById('c2');
+function tick(){render(c1,a);render(c2,b)}
+tick();setInterval(tick,1000);
+
+var pages=[].slice.call(document.querySelectorAll('.page')),n=pages.length,cur=0;
+var prev=document.getElementById('prev'),next=document.getElementById('next'),ind=document.getElementById('ind');
+pages.forEach(function(p,i){p.style.zIndex=n-i});
+function upd(){
+  pages.forEach(function(p,i){p.classList.toggle('flipped',i<cur)});
+  ind.textContent=(cur+1)+' / '+n;
+  prev.disabled=cur===0;next.disabled=cur===n-1;
+}
+function go(d){var t=cur+d;if(t<0||t>=n)return;cur=t;upd()}
+prev.onclick=function(){go(-1)};next.onclick=function(){go(1)};
+document.getElementById('open').onclick=function(){go(1)};
+var sx=null;
+document.getElementById('book').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+document.getElementById('book').addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(dx<0?1:-1);sx=null});
+upd();
+
+function heart(){
+  var h=document.createElement('div');h.className='fall';h.textContent=['♥','💗','💖','🌸'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';
+  h.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(h);
+  setTimeout(function(){h.remove()},8500);
+}
+setInterval(heart,1500);
+document.getElementById('btn').onclick=function(){
+  for(var k=0;k<40;k++)setTimeout(heart,k*60);
+  document.getElementById('msg').textContent='Викуля, я тебя люблю ♥';
+};
+})();
+</script>
+<script>
+(function(){
+var stage=document.getElementById('stage'),book=document.getElementById('book');
+function fit(){
+  var w=innerWidth,h=innerHeight,s=1;
+  if(w>=700) s=Math.max(1,Math.min(1.6,h*.9/584));
+  book.style.height=Math.min(900,Math.max(380,h*.9/s-64))+'px';
+  stage.style.transform='scale('+s+')';
+}
+fit();addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
